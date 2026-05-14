@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ishu 💌</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body{
+      margin:0;
+      overflow-x:hidden;
+      font-family:sans-serif;
+      background:linear-gradient(to bottom,#e9d5ff,#fbcfe8,#ddd6fe);
+    }
+
+    .flower{
+      position:fixed;
+      font-size:30px;
+      animation:float 6s infinite ease-in-out;
+      opacity:.7;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-20px)}
+      100%{transform:translateY(0)}
+    }
+  </style>
+</head>
+
+<body class="text-gray-800">
+
+  <div class="flower" style="left:10%;top:20%">🌸</div>
+  <div class="flower" style="left:80%;top:40%">🌸</div>
+  <div class="flower" style="left:50%;top:70%">🌸</div>
+
+  <section class="min-h-screen flex flex-col items-center justify-center text-center px-6">
+    <h1 class="text-7xl font-bold text-purple-700 animate-pulse">
+      ISHU 💌
+    </h1>
+
+    <p class="mt-6 text-2xl">
+      A magical little birthday surprise ✨
+    </p>
+
+    <div class="mt-10 bg-white/70 p-8 rounded-3xl shadow-2xl">
+      <h2 class="text-4xl font-bold text-purple-700 mb-6">
+        May 15 📅
+      </h2>
+
+      <div id="countdown" class="text-3xl font-bold text-purple-700">
+        Loading...
+      </div>
+    </div>
+  </section>
+
+  <section class="min-h-screen flex flex-col items-center justify-center">
+    <h2 class="text-5xl font-bold text-purple-700 mb-10">
+      Pick A Balloon 🎈
+    </h2>
+
+    <div class="grid grid-cols-2 gap-8">
+      <button onclick="alert('You make everything prettier ✨')" class="text-7xl">🎈</button>
+
+      <button onclick="alert('Your smile is sunshine 🌸')" class="text-7xl">🎈</button>
+
+      <button onclick="alert('You deserve all happiness 💜')" class="text-7xl">🎈</button>
+
+      <button onclick="alert('Stay the cutest soul 🎂')" class="text-7xl">🎈</button>
+    </div>
+  </section>
+
+  <section class="min-h-screen flex flex-col items-center justify-center px-6">
+    <h2 class="text-5xl font-bold text-purple-700 mb-6">
+      Cut The Cake 🎂
+    </h2>
+
+    <div onclick="cutCake()" id="cake"
+      class="cursor-pointer bg-pink-300 w-72 h-72 rounded-3xl flex items-center justify-center text-4xl text-white font-bold shadow-2xl">
+      ISHU 💌
+    </div>
+
+    <div id="confetti" class="hidden text-5xl mt-8 animate-bounce">
+      🎉 ✨ 🎊 🌸 💜
+    </div>
+  </section>
+
+  <section class="min-h-screen flex items-center justify-center px-6">
+    <div class="bg-white p-10 rounded-3xl shadow-2xl max-w-3xl text-center">
+      <h2 class="text-5xl font-bold text-purple-700 mb-8">
+        A Note For You 💜
+      </h2>
+
+      <p class="text-xl leading-10">
+        We are almost completing 3 beautiful years together, and even after so many ups and downs, we still stayed beside each other 💜
+        <br><br>
+
+        I am genuinely so glad that I met you. Our little arguments and silly nok-jhoks are honestly one of the cutest parts of us ✨
+        <br><br>
+
+        I hope you always stay happy, stay safe from your snake friends 🐍😂, complete every goal you dream about, keep growing, keep shining, and achieve all the success you truly deserve 🌸
+      </p>
+    </div>
+  </section>
+
+<script>
+  const target = new Date("May 15, 2026 00:00:00").getTime();
+
+  setInterval(()=>{
+    const now = new Date().getTime();
+    const diff = target-now;
+
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((diff%(1000*60))/1000);
+
+    document.getElementById("countdown").innerHTML =
+      days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+  },1000);
+
+  function cutCake(){
+    document.getElementById("cake").style.transform="rotate(-5deg)";
+    document.getElementById("confetti").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
